@@ -10,7 +10,6 @@ public class LogParserTest {
     void parsesValidLine() {
         String line = "2026-12-26T09:00:03Z POST /api/payments 201 54ms";
 
-//        LogEntry entry = parser.parse(line);
         LogEntry entry = parser.parse(line).orElseThrow();
 
         assertThat(entry.method()).isEqualTo("POST");
@@ -21,16 +20,16 @@ public class LogParserTest {
 
     @Test
     void emptyLine() {
-        parser.parse("");
+        assertThat(parser.parse("")).isEmpty();
     }
 
     @Test
     void cutOffLine() {
-        parser.parse("2026-12-26T09:");
+        assertThat(parser.parse("2026-12-26T09:")).isEmpty();
     }
 
     @Test
     void statusIsNotANumber() {
-        parser.parse("2026-12-26T10:00:00Z GET /api/wallets abc 35ms");
+        assertThat(parser.parse("2026-12-26T10:00:00Z GET /api/wallets abc 35ms")).isEmpty();
     }
 }
