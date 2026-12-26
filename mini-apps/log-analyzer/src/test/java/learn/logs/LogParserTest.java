@@ -12,9 +12,24 @@ public class LogParserTest {
 
         LogEntry entry = parser.parse(line);
 
-                assertThat(entry.method()).isEqualTo("POST");
+        assertThat(entry.method()).isEqualTo("POST");
         assertThat(entry.path()).isEqualTo("/api/payments");
         assertThat(entry.status()).isEqualTo(201);
         assertThat(entry.durationMs()).isEqualTo(54);
+    }
+
+    @Test
+    void emptyLine() {
+        parser.parse("");
+    }
+
+    @Test
+    void cutOffLine() {
+        parser.parse("2026-12-26T09:");
+    }
+
+    @Test
+    void statusIsNotANumber() {
+        parser.parse("2026-12-26T10:00:00Z GET /api/wallets abc 35ms");
     }
 }
