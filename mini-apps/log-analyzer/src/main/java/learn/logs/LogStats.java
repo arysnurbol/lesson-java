@@ -13,4 +13,15 @@ public class LogStats {
 
         return counts;
     }
+
+    public Map<String, Integer> countErrorsByEndpoint(List<LogEntry> entries) {
+        Map<String, Integer> counts = new TreeMap<>();
+        for (LogEntry entry : entries) {
+            if (entry.status() >= 400) {
+                counts.merge(entry.method() + " " + entry.path(), 1 , Integer::sum);
+            }
+        }
+
+        return counts;
+    }
 }

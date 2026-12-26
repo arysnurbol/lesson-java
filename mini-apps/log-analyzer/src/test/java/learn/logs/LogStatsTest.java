@@ -20,4 +20,17 @@ public class LogStatsTest {
                 .containsEntry(404, 12)
                 .containsEntry(500, 13);
     }
+
+    @Test
+    void countsErrorsByEndpoint() throws IOException {
+        ParseResult result = new LogReader().read(Path.of("data/access.log"));
+
+        Map<String, Integer> errors = new LogStats().countErrorsByEndpoint(result.entries());
+
+        assertThat(errors)
+                .containsEntry("POST /api/payments", 27)
+                .containsEntry("POST /api/login", 15)
+                .containsEntry("GET /api/payments", 10)
+                .doesNotContainKey("GET /api/health");
+    }
 }
