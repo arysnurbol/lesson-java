@@ -10,7 +10,8 @@ public class LogParserTest {
     void parsesValidLine() {
         String line = "2026-12-26T09:00:03Z POST /api/payments 201 54ms";
 
-        LogEntry entry = parser.parse(line);
+//        LogEntry entry = parser.parse(line);
+        LogEntry entry = parser.parse(line).orElseThrow();
 
         assertThat(entry.method()).isEqualTo("POST");
         assertThat(entry.path()).isEqualTo("/api/payments");
