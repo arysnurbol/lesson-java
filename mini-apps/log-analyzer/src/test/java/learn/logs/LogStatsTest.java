@@ -44,4 +44,13 @@ public class LogStatsTest {
 
         assertThat(top).containsExactly("POST /api/payments", "POST /api/login", "GET /api/payments");
     }
+
+    @Test
+    void findsSlowestEndpoints() throws IOException {
+        ParseResult result = new LogReader().read(Path.of("data/access.log"));
+
+        List<String> top = new LogStats().slowestEndpoints(result.entries(), 3);
+
+        assertThat(top).containsExactly("GET /api/reports", "POST /api/payments", "POST /api/login");
+    }
 }
