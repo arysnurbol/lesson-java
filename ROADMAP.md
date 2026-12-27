@@ -160,6 +160,11 @@ Cut in this order: Kubernetes, Redis, Grafana, OpenAPI. **Never cut:** transacti
 ## 7. Progress
 
 - [ ] Week 1: Java core
+  - [x] Lessons 1-2: Log Analyzer (finished 27 December, PR #1)
+  - [ ] Lesson 3: LRU cache (in progress, steps in [lessons/02-lru-cache.md](lessons/02-lru-cache.md))
+  - [ ] Lesson 4: Bank Simulator, transfers from many threads
+  - [ ] Lesson 5: Bank Simulator with a thread pool
+  - [ ] Lesson 6: Bug hunt 1
 - [ ] Week 2: SQL, HTTP and Spring Boot
 - [ ] Week 3: Data, security, tests and architecture
 - [ ] Week 4: Microservices and Kafka

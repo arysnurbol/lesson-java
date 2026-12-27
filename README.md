@@ -1,6 +1,6 @@
 # Java course workspace
 
-Plan: [ROADMAP.md](ROADMAP.md). Current lesson: [lessons/01-log-analyzer.md](lessons/01-log-analyzer.md).
+Plan: [ROADMAP.md](ROADMAP.md). Current lesson: [lessons/02-lru-cache.md](lessons/02-lru-cache.md).
 
 | Folder | What is in it |
 |---|---|
