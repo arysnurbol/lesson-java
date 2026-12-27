@@ -33,4 +33,27 @@ public class LruCacheTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test
+    void evictsOldestEntryWhenFull() {
+        LruCache<Integer, String> cache = new LruCache<>(2);
+        cache.put(1, "A");
+        cache.put(2, "B");
+        cache.put(3, "C");
+
+        assertThat(cache.get(1)).as("A өшірілуі керек еді").isEmpty();
+        assertThat(cache.get(2)).contains("B");
+        assertThat(cache.get(3)).contains("C");
+    }
+
+    @Test
+    void updatingExistingKeyDoesNotEvict() {
+        LruCache<Integer, String> cache = new LruCache<>(2);
+        cache.put(1, "A");
+        cache.put(2, "B");
+        cache.put(1, "D");
+
+        assertThat(cache.get(1)).as("A-ның мәні жаңа болуы керек").contains("D");
+        assertThat(cache.get(2)).as("B орнында қалуы керек").contains("B");
+    }
+
 }
