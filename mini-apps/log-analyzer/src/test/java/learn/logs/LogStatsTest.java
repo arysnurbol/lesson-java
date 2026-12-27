@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 
 public class LogStatsTest {
@@ -32,5 +33,15 @@ public class LogStatsTest {
                 .containsEntry("POST /api/login", 15)
                 .containsEntry("GET /api/payments", 10)
                 .doesNotContainKey("GET /api/health");
+    }
+
+
+    @Test
+    void findsTopErrorEndpoints() throws IOException {
+        ParseResult result = new LogReader().read(Path.of("data/access.log"));
+
+        List<String> top = new LogStats().topErrorEndpoints(result.entries(), 3);
+
+        assertThat(top).containsExactly("POST /api/payments", "POST /api/login", "GET /api/payments");
     }
 }
