@@ -4,6 +4,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.Future;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.CompletableFuture;
 
 class BankTest {
 
@@ -99,5 +105,80 @@ class BankTest {
 
         assertThat(first.isAlive()).isFalse();
         assertThat(second.isAlive()).isFalse();
+    }
+
+    @Test
+    void totalStaysSameWithPool() throws InterruptedException {
+        Bank bank = new Bank();
+        Account asan = new Account(1, 1_000_000);
+        Account dana = new Account(2, 0);
+
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+
+        for (int i = 0; i < 100_000; i++) {
+            pool.submit(() -> bank.transfer(asan, dana, 1));
+        }
+        pool.shutdown();
+        boolean finished = pool.awaitTermination(10, TimeUnit.SECONDS);
+        assertThat(finished).isTrue();
+
+        assertThat(asan.getBalance()).isEqualTo(900_000);
+        assertThat(dana.getBalance()).isEqualTo(100_000);
+    }
+
+    @Test
+    void taskReturnsBalance() throws Exception {
+        Bank bank = new Bank();
+        Account asan = new Account(1, 1000);
+        Account dana = new Account(2, 500);
+
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+
+        Future<Long> ticket = pool.submit(() -> {
+            bank.transfer(asan, dana, 300);
+            return asan.getBalance();
+        });
+
+        long balance = ticket.get();
+        pool.shutdown();
+
+        assertThat(balance).isEqualTo(700);
+    }
+
+    @Test
+    void failedTransferIsKeptInFuture() {
+        Bank bank = new Bank();
+        Account asan = new Account(1, 1000);
+        Account dana = new Account(2, 500);
+
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+
+        Future<?> ticket = pool.submit(() -> bank.transfer(asan, dana, 5000));
+        pool.shutdown();
+
+        assertThatThrownBy(() -> ticket.get())
+                .isInstanceOf(ExecutionException.class)
+                .hasCauseInstanceOf(IllegalStateException.class);
+
+        assertThat(asan.getBalance()).isEqualTo(1000);
+    }
+
+    @Test
+    void chainsTwoActions() {
+        Bank bank = new Bank();
+        Account asan = new Account(1, 1000);
+        Account dana = new Account(2, 500);
+
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+
+        CompletableFuture<String> message = CompletableFuture
+                .supplyAsync(() -> {
+                    bank.transfer(asan, dana, 400);
+                    return asan.getBalance();
+                }, pool)
+                .thenApply(balance -> "Қалдық: " + balance);
+
+        assertThat(message.join()).isEqualTo("Қалдық: " + 600);
+        pool.shutdown();
     }
 }
