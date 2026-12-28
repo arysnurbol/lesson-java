@@ -1,5 +1,7 @@
 package learn.shop;
 
+import java.util.Objects;
+
 public class Product {
 
     private final String name;
@@ -17,5 +19,10 @@ public class Product {
         }
         Product product = (Product) other;
         return name.equals(product.name) && size.equals(product.size);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, size);
     }
 }
