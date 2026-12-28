@@ -8,7 +8,7 @@ class AccountTest {
 
     @Test
     void depositAddsMoney() {
-        Account dana = new Account(500);
+        Account dana = new Account(1, 500);
 
         dana.deposit(300);
 
@@ -17,7 +17,7 @@ class AccountTest {
 
     @Test
     void withdrawTakesMoney() {
-        Account asan = new Account(1000);
+        Account asan = new Account(1, 1000);
         asan.withdraw(300);
 
         assertThat(asan.getBalance()).isEqualTo(700);
