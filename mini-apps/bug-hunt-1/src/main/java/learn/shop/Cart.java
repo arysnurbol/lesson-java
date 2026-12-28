@@ -12,11 +12,7 @@ public class Cart {
     }
 
     public void removeSoldOut() {
-        for (Item item : items) {
-            if (!item.inStock()) {
-                items.remove(item);
-            }
-        }
+        items.removeIf(item -> !item.inStock());
     }
 
     public List<Item> getItems() {
