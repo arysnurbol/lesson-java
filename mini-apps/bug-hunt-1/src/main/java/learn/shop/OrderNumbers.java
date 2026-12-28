@@ -4,7 +4,7 @@ public class OrderNumbers {
 
     private int last = 0;
 
-    public int next() {
+    public synchronized int next() {
         last++;
         return last;
     }
