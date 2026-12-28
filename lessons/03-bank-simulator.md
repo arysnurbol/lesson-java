@@ -17,8 +17,8 @@ Asan 700, Dana 800       total 1500
 - [x] 3. Reject an amount below 1 and a transfer bigger than the balance.
 - [x] 4. Run transfers from many threads and see the total go wrong.
 - [x] 5. Explain why it goes wrong, then fix it with a lock.
-- [ ] 6. Make two opposite transfers block each other forever (deadlock).
-- [ ] 7. Fix the deadlock.
+- [x] 6. Make two opposite transfers block each other forever (deadlock).
+- [x] 7. Fix the deadlock.
 
 ## Done when
 
