@@ -13,7 +13,7 @@ put A, put B, get A, put C  ->  B is removed, A and C stay
 - [x] 1. `LruCache<K, V>` with `put` and `get`, on top of a `HashMap`, no size limit. `get` returns `Optional<V>`.
 - [x] 2. Add a capacity to the constructor. Reject a capacity below 1.
 - [x] 3. Remove the least recently used entry when the cache is full. Both `get` and `put` count as use.
-- [ ] 4. Keep the order in your own doubly linked list, so `get` and `put` stay fast at any size.
+- [x] 4. Keep the order in your own doubly linked list, so `get` and `put` stay fast at any size.
 - [ ] 5. Use your own class as a key. See what breaks without `equals` and `hashCode`, then fix it.
 
 Do not use `LinkedHashMap`: it already does most of this work.
