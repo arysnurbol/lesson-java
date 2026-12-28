@@ -44,4 +44,29 @@ class BankTest {
         assertThat(asan.getBalance()).isEqualTo(1000);
         assertThat(dana.getBalance()).isEqualTo(500);
     }
+
+    @Test
+    void totalStaysSameWithManyThreads() throws InterruptedException {
+        Bank bank = new Bank();
+        Account asan = new Account(1_000_000);
+        Account dana = new Account(0);
+
+        Runnable work = () -> {
+            for (int i = 0; i < 100_000; i++) {
+                bank.transfer(asan, dana, 1);
+            }
+        };
+
+        Thread first = new Thread(work);
+        Thread second = new Thread(work);
+
+        first.start();
+        second.start();
+
+        first.join();
+        second.join();
+
+        assertThat(asan.getBalance()).isEqualTo(800_000);
+        assertThat(dana.getBalance()).isEqualTo(200_000);
+    }
 }

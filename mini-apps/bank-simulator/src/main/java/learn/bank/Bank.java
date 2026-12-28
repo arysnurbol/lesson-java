@@ -1,7 +1,7 @@
 package learn.bank;
 
 public class Bank {
-    public void transfer(Account from, Account to, long amount) {
+    public synchronized void transfer(Account from, Account to, long amount) {
         if (amount < 1) {
             throw new IllegalArgumentException("Сома кемінде 1 болуы керек: " + amount);
         }

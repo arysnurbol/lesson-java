@@ -15,8 +15,8 @@ Asan 700, Dana 800       total 1500
 - [x] 1. `Account` with a starting balance and `getBalance`.
 - [x] 2. `transfer` between two accounts, in one thread.
 - [x] 3. Reject an amount below 1 and a transfer bigger than the balance.
-- [ ] 4. Run transfers from many threads and see the total go wrong.
-- [ ] 5. Explain why it goes wrong, then fix it with a lock.
+- [x] 4. Run transfers from many threads and see the total go wrong.
+- [x] 5. Explain why it goes wrong, then fix it with a lock.
 - [ ] 6. Make two opposite transfers block each other forever (deadlock).
 - [ ] 7. Fix the deadlock.
 
