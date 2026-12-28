@@ -13,7 +13,7 @@ public class CustomerList {
 
     public Customer findById(Long id) {
         for (Customer customer : customers) {
-            if (customer.id() == id) {
+            if (customer.id().equals(id)) {
                 return customer;
             }
         }
