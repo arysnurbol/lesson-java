@@ -13,6 +13,7 @@
         <module>log-analyzer</module>
         <module>lru-cache</module>
         <module>bank-simulator</module>
+        <module>bug-hunt-1</module>
     </modules>
 
     <properties>
