@@ -12,12 +12,12 @@ A small online shop has 6 bugs. You only get complaints from customers and staff
 
 ## Complaints
 
-- [ ] 1. `Discount`: "I have a 20% discount, but I paid the full price."
-- [ ] 2. `Cart`: "I pressed 'remove sold-out items' and the shop crashed."
-- [ ] 3. `CustomerList`: "Our first customers are found by id, but customer 1000 is not, although we added them."
-- [ ] 4. `Stock`: "We put 5 T-shirts of size M in stock, but the site shows 0."
-- [ ] 5. `OrderNumbers`: "On the day of the big sale, two customers got the same order number."
-- [ ] 6. `Warehouse`: "Sometimes the program freezes. There is no error, it just stops."
+- [x] 1. `Discount`: "I have a 20% discount, but I paid the full price."
+- [x] 2. `Cart`: "I pressed 'remove sold-out items' and the shop crashed."
+- [x] 3. `CustomerList`: "Our first customers are found by id, but customer 1000 is not, although we added them."
+- [x] 4. `Stock`: "We put 5 T-shirts of size M in stock, but the site shows 0."
+- [x] 5. `OrderNumbers`: "On the day of the big sale, two customers got the same order number."
+- [x] 6. `Warehouse`: "Sometimes the program freezes. There is no error, it just stops."
 
 ## Done when
 
