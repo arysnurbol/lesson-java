@@ -32,6 +32,11 @@ public class LruCache<K, V> {
     }
 
     public Optional<V> get(K key) {
+        if (hashMap.containsKey(key)) {
+            order.remove(key);
+            order.add(key);
+        }
+
         return Optional.ofNullable(hashMap.get(key));
     }
 }

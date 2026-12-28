@@ -56,4 +56,45 @@ public class LruCacheTest {
         assertThat(cache.get(2)).as("B орнында қалуы керек").contains("B");
     }
 
+    @Test
+    void readKeyIsNotEvicted() {
+        LruCache<Integer, String> cache = new LruCache<>(2);
+        cache.put(1, "A");
+        cache.put(2, "B");
+        cache.get(1);
+        cache.put(3, "C");
+
+        assertThat(cache.get(1)).as("1 жаңа ғана оқылды, қалуы керек").contains("A");
+        assertThat(cache.get(2)).as("2 ең ескісі, өшуі керек").isEmpty();
+        assertThat(cache.get(3)).contains("C");
+    }
+
+    @Test
+    void updatedKeyBecomesNewest() {
+        LruCache<Integer, String> cache = new LruCache<>(2);
+        cache.put(1, "A");
+        cache.put(2, "B");
+
+        cache.put(1, "C");
+        cache.put(3, "D");
+
+        assertThat(cache.get(1)).as("1-дің мәні ауысты").contains("C");
+        assertThat(cache.get(2)).as("2 ең ескісі, өшуі керек").isEmpty();
+        assertThat(cache.get(3)).as("3 жаңа қосылды").contains("D");
+    }
+
+    @Test
+    void missingKeyDoesNotAffectEviction() {
+        LruCache<Integer, String> cache = new LruCache<>(2);
+
+        cache.get(99);
+        cache.put(1, "A");
+        cache.put(2, "B");
+        cache.put(3, "C");
+
+        assertThat(cache.get(1)).as("1 ең ескісі, өшуі керек").isEmpty();
+        assertThat(cache.get(2)).as("2 қалуы керек").contains("B");
+        assertThat(cache.get(3)).as("3 жаңа қосылды").contains("C");
+    }
+
 }
