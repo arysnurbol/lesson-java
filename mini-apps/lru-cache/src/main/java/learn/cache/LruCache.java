@@ -47,7 +47,7 @@ public class LruCache<K, V> {
         }
 
         if (hashMap.size() == capacity) {
-            Node<K, V> oldest = head.next;          // кезекте бірінші тұрған адам
+            Node<K, V> oldest = head.next;
             unlink(oldest);                 // кезектен шығару
             hashMap.remove(oldest.key);     // HashMap-тан да өшіру
         }
@@ -59,35 +59,29 @@ public class LruCache<K, V> {
 
     public Optional<V> get(K key) {
         Node<K, V> node = hashMap.get(key);
-
         if (node == null) {
             return Optional.empty();
         }
 
         unlink(node);
         addLast(node);
-
         return Optional.ofNullable(node.value);
     }
 
     private void addLast(Node<K, V> node) {
-        Node<K, V> last = tail.prev;   // қазір соңында тұрған адам (Асан)
+        Node<K, V> last = tail.prev;
 
-        node.prev = last;              // 1. Дананың алдында Асан
-        node.next = tail;              // 2. Дананың артында tail
-        // 3. Асанның артында Дана
+        node.prev = last;
+        node.next = tail;
         last.next = node;
-        // 4. tail-дің алдында Дана
         tail.prev = node;
     }
 
     private void unlink(Node<K, V> node) {
-        Node<K, V> before = node.prev;   // Дананың алдындағы (Асан)
-        Node<K, V> after = node.next;    // Дананың артындағы (Болат)
+        Node<K, V> before = node.prev;
+        Node<K, V> after = node.next;
 
-        // 1. Асанның артында Болат
         before.next = after;
-        // 2. Болаттың алдында Асан
         after.prev = before;
     }
 }

@@ -97,4 +97,34 @@ public class LruCacheTest {
         assertThat(cache.get(3)).as("3 жаңа қосылды").contains("C");
     }
 
+    private static class BookId {
+        private final int number;
+
+        private BookId(int number) {
+            this.number = number;
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            if (!(other instanceof BookId)) {    // бұл мүлде кітап емес
+                return false;
+            }
+
+            BookId that = (BookId) other;        // екінші кітап
+            return this.number == that.number;                            // нөмірлері бірдей ме?
+        }
+
+        @Override
+        public int hashCode() {
+            return Integer.hashCode(this.number);    // сөре неге байланысты болуы керек?
+        }
+    }
+
+    @Test
+    void findsValueByOwnClassKey() {
+        LruCache<BookId, String> cache = new LruCache<>(2);
+        cache.put(new BookId(1), "Java");
+
+        assertThat(cache.get(new BookId(1))).contains("Java");
+    }
 }
