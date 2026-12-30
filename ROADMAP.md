@@ -167,6 +167,7 @@ Cut in this order: Kubernetes, Redis, Grafana, OpenAPI. **Never cut:** transacti
   - [x] Lesson 6: Bug hunt 1 (finished 28 December, steps in [lessons/05-bug-hunt-1.md](lessons/05-bug-hunt-1.md))
 - [ ] Week 2: SQL, HTTP and Spring Boot
   - [x] Lesson 7: PayFlow schema and 15 queries (finished 29 December, steps in [lessons/06-payflow-sql.md](lessons/06-payflow-sql.md))
+  - [x] Lesson 8: Transfer money with plain JDBC (finished 30 December, steps in [lessons/07-jdbc-transfer.md](lessons/07-jdbc-transfer.md))
 - [ ] Week 3: Data, security, tests and architecture
 - [ ] Week 4: Microservices and Kafka
 - [ ] Week 5: Production and interviews
