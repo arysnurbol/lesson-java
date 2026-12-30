@@ -1,6 +1,6 @@
 # Java course workspace
 
-Plan: [ROADMAP.md](ROADMAP.md). Current lesson: [lessons/07-jdbc-transfer.md](lessons/07-jdbc-transfer.md).
+Plan: [ROADMAP.md](ROADMAP.md). Current lesson: [lessons/08-slow-query.md](lessons/08-slow-query.md).
 
 | Folder | What is in it |
 |---|---|
