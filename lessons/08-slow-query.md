@@ -21,9 +21,6 @@ The SQL goes in `payflow/sql/slow-query.sql`. We use a separate table, `big_tran
 | All transfers of one wallet | 41.901 ms | 0.428 ms |
 | Last 10 transfers of one wallet | 0.447 ms | 0.118 ms |
 | Insert 100,000 rows | 164.693 ms | 474.359 ms |
-| All transfers of one wallet | 41.901 ms | ___ ms |
-| Last 10 transfers of one wallet | ___ ms | 0.118 ms |
-| Insert 100,000 rows | ___ ms | ___ ms |
 
 ## Done when
 
