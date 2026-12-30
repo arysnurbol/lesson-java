@@ -27,9 +27,5 @@ ORDER BY created_at DESC
 CREATE INDEX big_transfers_from_created_idx ON big_transfers (from_wallet_id, created_at);
 
 
-WHERE from_wallet_id = 42;
-WHERE from_wallet_id + 1 = 43;
-
-
-
-
+-- Slow: the index is not used
+SELECT * FROM big_transfers WHERE from_wallet_id + 1 = 43;
