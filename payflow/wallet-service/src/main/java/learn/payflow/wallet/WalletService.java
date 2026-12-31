@@ -21,10 +21,10 @@ public class WalletService {
     @Transactional
     public void transfer(TransferRequest request) {
         Wallet from = walletRepository.findById(request.fromWalletId())
-                .orElseThrow(() -> new IllegalArgumentException("Wallet not found: " + request.fromWalletId()));
+                .orElseThrow(() -> new WalletNotFoundException(request.fromWalletId()));
 
         if (from.balance().compareTo(request.amount()) < 0) {
-            throw new IllegalStateException("Not enough money");
+            throw new NotEnoughMoneyException();
         }
 
         walletRepository.add(request.fromWalletId(), request.amount().negate());
