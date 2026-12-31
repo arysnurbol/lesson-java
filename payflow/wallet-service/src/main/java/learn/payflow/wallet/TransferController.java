@@ -1,5 +1,6 @@
 package learn.payflow.wallet;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,7 +15,7 @@ public class TransferController {
     }
 
     @PostMapping("/transfers")
-    public void transfer(@RequestBody TransferRequest request) {
+    public void transfer(@Valid @RequestBody TransferRequest request) {
         walletService.transfer(request);
     }
 }

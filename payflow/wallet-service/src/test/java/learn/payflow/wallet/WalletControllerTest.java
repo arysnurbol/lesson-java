@@ -22,6 +22,13 @@ class WalletControllerTest {
 
     @Test
     void missingWalletGives404() {
-        assertThat(mvc.get().uri("/wallets/5000")).hasStatus(404);
+        assertThat(mvc.get().uri("/wallets/5000")).hasStatus(404).bodyJson()
+                .extractingPath("$.detail").isEqualTo("Wallet not found: 5000");
+    }
+
+    @Test
+    void wrongIdGives400() {
+        assertThat(mvc.get().uri("/wallets/abc")).hasStatus(400).bodyJson()
+                .extractingPath("$.detail").isEqualTo("Failed to convert 'id' with value: 'abc'");
     }
 }

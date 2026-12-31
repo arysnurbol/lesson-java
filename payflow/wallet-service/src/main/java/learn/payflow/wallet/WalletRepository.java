@@ -29,7 +29,7 @@ public class WalletRepository {
                 .update();
 
         if (rows == 0) {
-            throw new IllegalArgumentException("Wallet not found: " + id);
+            throw new WalletNotFoundException(id);
         }
     }
 }

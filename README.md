@@ -1,6 +1,6 @@
 # Java course workspace
 
-Plan: [ROADMAP.md](ROADMAP.md). Current lesson: [lessons/09-wallet-api.md](lessons/09-wallet-api.md).
+Plan: [ROADMAP.md](ROADMAP.md). Current lesson: [lessons/10-api-errors.md](lessons/10-api-errors.md).
 
 | Folder | What is in it |
 |---|---|
