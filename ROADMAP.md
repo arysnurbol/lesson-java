@@ -165,12 +165,13 @@ Cut in this order: Kubernetes, Redis, Grafana, OpenAPI. **Never cut:** transacti
   - [x] Lesson 4: Bank Simulator, transfers from many threads (finished 28 December, steps in [lessons/03-bank-simulator.md](lessons/03-bank-simulator.md))
   - [x] Lesson 5: Bank Simulator with a thread pool (finished 28 December, steps in [lessons/04-thread-pool.md](lessons/04-thread-pool.md))
   - [x] Lesson 6: Bug hunt 1 (finished 28 December, steps in [lessons/05-bug-hunt-1.md](lessons/05-bug-hunt-1.md))
-- [ ] Week 2: SQL, HTTP and Spring Boot
+- [x] Week 2: SQL, HTTP and Spring Boot
   - [x] Lesson 7: PayFlow schema and 15 queries (finished 29 December, steps in [lessons/06-payflow-sql.md](lessons/06-payflow-sql.md))
   - [x] Lesson 8: Transfer money with plain JDBC (finished 30 December, steps in [lessons/07-jdbc-transfer.md](lessons/07-jdbc-transfer.md))
   - [x] Lesson 9: Make a slow query fast on 1 million rows (finished 30 December, steps in [lessons/08-slow-query.md](lessons/08-slow-query.md))
   - [x] Lesson 10: First wallet REST API (finished 31 December, steps in [lessons/09-wallet-api.md](lessons/09-wallet-api.md))
   - [x] Lesson 11: Validation, error format, API docs (finished 31 December, steps in [lessons/10-api-errors.md](lessons/10-api-errors.md))
+  - [x] Lesson 12: Bug hunt 2 (finished 1 January, steps in [lessons/11-bug-hunt-2.md](lessons/11-bug-hunt-2.md))
 - [ ] Week 3: Data, security, tests and architecture
 - [ ] Week 4: Microservices and Kafka
 - [ ] Week 5: Production and interviews
