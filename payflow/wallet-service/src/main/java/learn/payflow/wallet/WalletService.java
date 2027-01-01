@@ -20,14 +20,20 @@ public class WalletService {
 
     @Transactional
     public void transfer(TransferRequest request) {
+        walletRepository.findByIdForUpdate(Math.min(request.fromWalletId(), request.toWalletId()));
+        walletRepository.findByIdForUpdate(Math.max(request.fromWalletId(), request.toWalletId()));
+
         Wallet from = walletRepository.findById(request.fromWalletId())
                 .orElseThrow(() -> new WalletNotFoundException(request.fromWalletId()));
 
-        if (from.balance().compareTo(request.amount()) < 0) {
+        if (from.getBalance().compareTo(request.amount()) < 0) {
             throw new NotEnoughMoneyException();
         }
 
-        walletRepository.add(request.fromWalletId(), request.amount().negate());
-        walletRepository.add(request.toWalletId(), request.amount());
+        Wallet to = walletRepository.findById(request.toWalletId())
+        .orElseThrow(() -> new WalletNotFoundException(request.toWalletId()));
+
+        from.add(request.amount().negate());
+        to.add(request.amount());
     }
 }

@@ -1,35 +1,16 @@
 package learn.payflow.wallet;
 
-import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.stereotype.Repository;
-
-import java.math.BigDecimal;
 import java.util.Optional;
 
-@Repository
-public class WalletRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
 
-    private final JdbcClient jdbcClient;
+import jakarta.persistence.LockModeType;
 
-    public WalletRepository(JdbcClient jdbcClient) {
-        this.jdbcClient = jdbcClient;
-    }
+public interface WalletRepository extends JpaRepository<Wallet, Long> {
 
-    public Optional<Wallet> findById(long id) {
-        return jdbcClient.sql("SELECT id, currency, balance FROM wallets WHERE id = ?")
-                .param(id)
-                .query(Wallet.class)
-                .optional();
-    }
-
-    public void add(long id, BigDecimal amount) {
-        int rows = jdbcClient.sql("UPDATE wallets SET balance = balance + ? WHERE id = ?")
-                .param(amount)
-                .param(id)
-                .update();
-
-        if (rows == 0) {
-            throw new WalletNotFoundException(id);
-        }
-    }
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT w FROM Wallet w WHERE w.id = :id")
+    Optional<Wallet> findByIdForUpdate(long id);
 }

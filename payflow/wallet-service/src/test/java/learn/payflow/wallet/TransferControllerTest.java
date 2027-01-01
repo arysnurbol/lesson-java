@@ -26,7 +26,7 @@ class TransferControllerTest {
 
     @Test
     void transferMovesMoney() {
-        BigDecimal before = walletRepository.findById(3).orElseThrow().balance();
+        BigDecimal before = walletRepository.findById(3L).orElseThrow().getBalance();
 
         assertThat(mvc.post().uri("/transfers")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -34,7 +34,7 @@ class TransferControllerTest {
                         {"fromWalletId": 1, "toWalletId": 3, "amount": 100.00}
                         """)).hasStatus(200);
 
-        BigDecimal after = walletRepository.findById(3).orElseThrow().balance();
+        BigDecimal after = walletRepository.findById(3L).orElseThrow().getBalance();
         assertThat(after).isEqualTo(before.add(new BigDecimal("100.00")));
     }
 
