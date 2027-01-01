@@ -1,6 +1,36 @@
 package learn.payflow.wallet;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.math.BigDecimal;
 
-public record Wallet(long id, String currency, BigDecimal balance) {
+@Entity
+@Table(name = "wallets")
+public class Wallet {
+
+    @Id
+    private Long id;
+    private String currency;
+    private BigDecimal balance;
+
+    protected Wallet() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void add(BigDecimal amount) {
+        balance = balance.add(amount);
+    }
 }
