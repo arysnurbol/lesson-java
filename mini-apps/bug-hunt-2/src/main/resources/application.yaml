@@ -1,0 +1,15 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: bug-hunt-2
+  # Same database as PayFlow, but separate tables in the schema "cafe"
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payflow?currentSchema=cafe
+    username: payflow
+    password: payflow
+  # schema.sql and data.sql run at every start, so the data is always fresh
+  sql:
+    init:
+      mode: always
