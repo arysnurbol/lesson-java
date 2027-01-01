@@ -11,6 +11,7 @@
 
     <modules>
         <module>mini-apps</module>
+        <module>mini-apps/bug-hunt-2</module>
         <module>payflow/wallet-service</module>
     </modules>
 </project>

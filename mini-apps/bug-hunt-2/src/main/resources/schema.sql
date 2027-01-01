@@ -1,0 +1,15 @@
+DROP SCHEMA IF EXISTS cafe CASCADE;
+CREATE SCHEMA cafe;
+
+CREATE TABLE cafe.cards (
+    id     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    owner  TEXT NOT NULL,
+    phone  TEXT NOT NULL UNIQUE,
+    points INT NOT NULL CHECK (points >= 0)
+);
+
+CREATE TABLE cafe.purchases (
+    id      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    card_id BIGINT NOT NULL REFERENCES cafe.cards (id),
+    points  INT NOT NULL
+);
