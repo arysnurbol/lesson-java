@@ -175,6 +175,7 @@ Cut in this order: Kubernetes, Redis, Grafana, OpenAPI. **Never cut:** transacti
 - [ ] Week 3: Data, security, tests and architecture
   - [x] Lesson 13: Move to JPA, add migrations (finished 1 January, steps in [lessons/12-jpa-flyway.md](lessons/12-jpa-flyway.md))
   - [x] Lesson 14: Find and fix N+1 queries (finished 2 January, steps in [lessons/13-n-plus-one.md](lessons/13-n-plus-one.md))
+  - [x] Lesson 15: Login and roles (finished 2 January, steps in [lessons/14-login-roles.md](lessons/14-login-roles.md))
 - [ ] Week 4: Microservices and Kafka
 - [ ] Week 5: Production and interviews
 - [ ] Final exam
