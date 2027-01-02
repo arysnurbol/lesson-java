@@ -1,6 +1,6 @@
 # Java course workspace
 
-Plan: [ROADMAP.md](ROADMAP.md). Current lesson: [lessons/12-jpa-flyway.md](lessons/12-jpa-flyway.md).
+Plan: [ROADMAP.md](ROADMAP.md). Current lesson: [lessons/13-n-plus-one.md](lessons/13-n-plus-one.md).
 
 | Folder | What is in it |
 |---|---|
