@@ -16,4 +16,8 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+
+payflow:
+  # Local development only
+  jwt-secret: local-development-secret-at-least-32-chars
       
