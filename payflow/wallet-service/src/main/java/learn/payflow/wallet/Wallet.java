@@ -3,6 +3,7 @@ package learn.payflow.wallet;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 
 import java.math.BigDecimal;
 
@@ -14,6 +15,9 @@ public class Wallet {
     private Long id;
     private String currency;
     private BigDecimal balance;
+
+    @Version
+    private Long version;
 
     protected Wallet() {
     }

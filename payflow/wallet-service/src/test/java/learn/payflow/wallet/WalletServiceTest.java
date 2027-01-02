@@ -56,4 +56,16 @@ class WalletServiceTest {
         BigDecimal after = walletService.findById(1).orElseThrow().getBalance();
         assertThat(after).isEqualTo(before);
     }
+
+    @Test
+    void severalTransfersInOneCall() {
+        BigDecimal before = walletService.findById(1).orElseThrow().getBalance();
+        TransferRequest first = new TransferRequest(1, 3, new BigDecimal("10.00"));
+        TransferRequest second = new TransferRequest(1, 3, new BigDecimal("20.00"));
+
+        walletService.transferAll(List.of(first, second));
+
+        BigDecimal after = walletService.findById(1).orElseThrow().getBalance();
+        assertThat(after).isEqualTo(before.subtract(new BigDecimal("30.00")));
+    }
 }
