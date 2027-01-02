@@ -1,5 +1,6 @@
 package learn.payflow.wallet;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -36,4 +37,11 @@ public class WalletService {
         from.add(request.amount().negate());
         to.add(request.amount());
     }
+
+    @Transactional
+    public void transferAll(List<TransferRequest> requests) {
+    for (TransferRequest request : requests) {
+        transfer(request);
+    }
+}
 }
